@@ -1,0 +1,27 @@
+<div class="container">
+  <h1>🌦️ Weather Prediction System</h1>
+
+  <!-- 🌧️ Rain Prediction Form -->
+  <div class="card">
+    <h2>Rain Prediction</h2>
+
+    <input type="number" [(ngModel)]="temp" placeholder="Temperature (°C)" />
+    <input type="number" [(ngModel)]="humidity" placeholder="Humidity (%)" />
+    <input type="number" [(ngModel)]="pressure" placeholder="Pressure (hPa)" />
+
+    <button (click)="predictRain()">Predict Rain</button>
+
+    <p *ngIf="result">
+      Result:
+      <strong>{{ result }}</strong>
+    </p>
+  </div>
+
+  <!-- 📊 Forecast Chart -->
+  <div class="card">
+    <h2>7-Day Forecast</h2>
+    <button (click)="loadForecast()">Load Forecast</button>
+
+    <canvas id="forecastChart"></canvas>
+  </div>
+</div>
